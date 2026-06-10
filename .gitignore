@@ -1,2 +1,5 @@
 # ignore the idea.md file it contains the project idea
 idea.md
+
+# ignore the folder test_ground this folder contains test programs/scripts
+.test_ground
