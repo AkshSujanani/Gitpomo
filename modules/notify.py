@@ -2,6 +2,7 @@ from plyer import notification
 
 class Notify:
     def start(self):
+        assert notification.notify is not None      # Tells pyright that notify cannot be none
         notification.notify(
                 title = "Work Session has started 🎯",
                 app_name = "Pomodro TUI",
@@ -14,7 +15,7 @@ class Notify:
             app_name = "Pomodro TUI",
             timeout = 5
         )
-    
+
     def break_time(self):
         assert notification.notify is not None      # Tells pyright that notify cannot be none
         notification.notify(
@@ -26,10 +27,9 @@ class Notify:
 
     def break_over(self):
         assert notification.notify is not None      # Tells pyright that notify cannot be none
-        notification.notfiy(
+        notification.notify(
             title = "break Time has Ended!!",
             message = "Focus time has started extend break from TUI",
             app_name = "Pomodro TUI",
             timeout = 10
         )
-
