@@ -2,5 +2,6 @@
 idea.md
 
 # ignore the folder test_ground this folder contains test programs/scripts
+.test_ground/
 .env/
-./modules/__pycache__/
+modules/__pycache__/
