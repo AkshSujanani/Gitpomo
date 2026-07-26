@@ -1,4 +1,4 @@
-from modules.tui import Devfocus
+from modules.tui import GITPomo
 
-tui= Devfocus()
+tui= GITPomo()
 tui.run()
