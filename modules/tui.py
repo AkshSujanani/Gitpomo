@@ -1,7 +1,7 @@
 from textual.app import App, ComposeResult
-from textual.containers import Center, CenterMiddle, Vertical, VerticalGroup, Middle
+from textual.containers import Center, Horizontal, Vertical 
 from textual.screen import Screen
-from textual.widgets import Header, Footer, Button, Digits, Static, Label
+from textual.widgets import Header, Footer, Button, Digits, Static, Label, Input
 from modules.timer import TimerWatch
 
 # clock = TimerWatch(2)
@@ -39,15 +39,51 @@ class New_pomo(Screen):
             height: 28;
             border: dashed cyan;
         }
+
+        Input {
+            border: heavy cyan;
+            width: 125;
+        }
+
+        .subtitle {
+            color: grey;
+        }
+
+        .button {
+            border: solid cyan;
+        }
+
+        #foucs {
+            display: block;
+        }
     '''
     
     def compose(self) -> ComposeResult:
         yield Header()
         with Vertical(id = "box1"):
             yield Static(self.art, id = "head")
+
             with Center():
                 with Vertical(id = "box2"):
-                    yield Static("\n   [cyan][b]│[/]  [green][b]PROJECT PATH[/]")
+                    yield Static("\n    [cyan][b]│[/]  [green][b]PROJECT PATH[/]\n")
+                    with Center():
+                        yield Input()
+                    yield Static("\n    Path to your Local Git Repository.", classes = "subtitle")
+                    
+                    yield Static("\n    [cyan][b]│[/]  [green][b]SESSION GOAL[/]\n")
+                    with Center():
+                        yield Input()
+                    yield Static("\n    What do you want to achieve in this session?", classes = "subtitle")
+
+                    yield Static("\n    [cyan][b]│[/]  [green][b]FOCUS DURATION[/]\n")
+                    yield Horizontal(
+                            Button("25 mins", classes = "button"),
+                            Button("50 mins", classes = "button"),
+                            Button("75 mins", classes = "button"),
+                            Button("Custom", classes = "button"),
+                            id = "focus"
+                    )
+
 
 class GITPomo(App) :
     SCREENS = {"np": New_pomo}
